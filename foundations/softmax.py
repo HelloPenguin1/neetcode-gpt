@@ -5,10 +5,6 @@ from numpy.typing import NDArray
 class Solution:
 
     def softmax(self, z: NDArray[np.float64]) -> NDArray[np.float64]:
-        # z is a 1D NumPy array of logits
-        # Hint: subtract max(z) for numerical stability before computing exp
-        # return np.round(your_answer, 4)
-        shifted = z - np.max(z)
-        exps = np.exp(shifted)
-        return np.round(exps / np.sum(exps), 4)
-        
+        z_shifted = z - np.max(z)
+        probabs = np.exp(z_shifted) / np.sum(np.exp(z_shifted))
+        return np.round(probabs, 4)
